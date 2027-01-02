@@ -1,55 +1,71 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=49.212.243.89
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.129.124
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798812331;
-	b=XythQ3KDs+Qtu/muSwNLIRO969kckoPJoGhN9qNQWeafzh1gseVGgnBuG9g/uzu8oaHq
-	 0qBRY12sk0wQFOiA1HyTazzczYqTuOA3nCUdLdg4y6Yjv884+2ClOOOHnNyovLKGS29bS
-	 A+U1w8hG1LTQ6ukI2XVkYd0OWFPA2mfM7cD/BdnAUPBw0qCGxnphtV14WUwOs3rpyVyFJ
-	 Sj86/PmNi3EsTs3W14RxJoGakD2RXQyGD6KpOHAolrBDsLHfgoyehWA0q2zxPKwGW3D5p
-	 vGsRxviQJogQIj5895y0AScIYCfYlVO3yfGgBbjOLfIxIJPYva1j6bf4b6Ujv5S3pZA==
+	t=1798873580;
+	b=Y6XYgXvGPI/iBJG6uIbm/D1RmIpLwGZFqJ4+O3JhiMhLFEtXphgt0/HAfVzyuok/XU77
+	 o5Cf8iJfHqe0SG0Dd8GFDWAF01BP+5SZl0+yxKU2fpNK+OoXpgxdIHiqEf8SrA/pJPIAg
+	 yFaz5sHBr3BJ+49WXgbG9KHc0Us1/CWnbUrCWliBoWyI2byy3KXFppCAj2IUAm0+jozVQ
+	 xMhlioHl0rSAydQ2foOajV/MhhZnyU6HnLf3cfraCvu7aihAco/2dfKcyJOPsYizrrlSy
+	 G5KUdApLYeUJ1r1ZObq0QHY29IItbfyTOOLysYQ4xx+qvVXRdXhWhCEtZsizdf1Idnw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798812331;
-	h=DMARC-Filter:Received:DKIM-Signature:Message-ID:Date:MIME-Version:
-	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=w8FdLup3MuXKUroZ5v82nlQ+z1s5U/ZPP37x4B1q66I=;
-	b=sMKV52MCjNvHWdvqKU8jOveMbX0CYlaaLfEXVwjjGbr70tixifgzpK2imEwhyIOS0ip2
-	 tzdTQ+18xvGVhK09W0QymiqgNEfnKIyzdf4rok8QeqJRMzOWkumAbwjVbqQ7nMl3iJT80
-	 mEqqb9nw4qOVVAZn4jVpfLEzKF8gcf30jcs6jS+NTgysAptgutlq9QhxfA8g38fhhKl2F
-	 SC0zxRmrQFZIkmx0CJ5bFRxNo4Zue1qZBUJlRG03uAX9WoCao3HQ9+ximhfrpRyzFkgXR
-	 4vSfiM/zFX7LHinwpNc8DJN/m7uju5ACZx85GXaEuNqzVnnD+h+Ac6pEMbiE66yqGww==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798873580;
+	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
+	 X-Mimecast-MFC-AGG-ID:Received:Received:From:Date:Subject:
+	 MIME-Version:Message-Id:References:In-Reply-To:To:Cc:
+	 X-Developer-Signature:X-Developer-Key:X-Scanned-By:
+	 X-Mimecast-MFC-PROC-ID:X-Mimecast-Originator:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=fokGZhdx8odfw8VVe21KXWT9Y5fYFBtWJaDXXMuYMdY=;
+	b=xNVpZCwAkV5HuIrtXpJaa/XSj5us2RzJXNmLM2REpLzUByeKPWWMU4wj3G935l1W96j3
+	 hwZznkhN4kfoisnkOHPbEe51KLFDhFIGYOJnMk94JxGhaH7MqZwJXjEZh04MQ3DicSady
+	 fLIIxZ49uV44esngcjDtOlIOK+jwwz0Af2NizAahCOlCcNCwEBPycau4nvfIqMflQsoL7
+	 K0HGZwwzmg0kgd7Ug6MOC1KaW6td5AdDWYRl9pTXwuZKYJRNdp8hcbP2o7mzwyhydBZTm
+	 ORCipIokhhf6Wa+vwkuKJaMM39yE19I868UJhNcM3lMDZXDkwuMA1JE/XeAPZ5dcV1g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=rsg.ci.i.u-tokyo.ac.jp;
-	spf=pass smtp.mailfrom=rsg.ci.i.u-tokyo.ac.jp;
-	dkim=pass header.d=rsg.ci.i.u-tokyo.ac.jp header.i=@rsg.ci.i.u-tokyo.ac.jp header.a=rsa-sha256 header.s=rs20250326 header.b=decyuH53;
-	arc=none smtp.remote-ip=49.212.243.89
-Received: from www3579.sakura.ne.jp (www3579.sakura.ne.jp [49.212.243.89])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=pass header.from=redhat.com;
+	spf=pass smtp.mailfrom=redhat.com;
+	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=BPMapkL1;
+	arc=none smtp.remote-ip=170.10.129.124
+Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.129.124])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9C993606A31F
-	for <vhost-user@lists.linux.dev>; Fri,  1 Jan 2027 14:05:30 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9C993606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=rsg.ci.i.u-tokyo.ac.jp
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=rsg.ci.i.u-tokyo.ac.jp
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5AACC606A31F
+	for <vhost-user@lists.linux.dev>; Sat,  2 Jan 2027 07:06:19 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5AACC606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=rsg.ci.i.u-tokyo.ac.jp header.i=@rsg.ci.i.u-tokyo.ac.jp header.a=rsa-sha256 header.s=rs20250326 header.b=decyuH53
-Received: from [192.168.10.153] (p865013-ipoe.ipoe.ocn.ne.jp [153.242.222.12])
-	(authenticated bits=0)
-	by www3579.sakura.ne.jp (8.16.1/8.16.1) with ESMTPSA id 701E5HQA051050
-	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NO);
-	Fri, 1 Jan 2027 23:05:17 +0900 (JST)
-	(envelope-from odaki@rsg.ci.i.u-tokyo.ac.jp)
-DKIM-Signature: a=rsa-sha256; bh=w8FdLup3MuXKUroZ5v82nlQ+z1s5U/ZPP37x4B1q66I=;
-        c=relaxed/relaxed; d=rsg.ci.i.u-tokyo.ac.jp;
-        h=From:Message-ID:To:Subject:Date;
-        s=rs20250326; t=1798812317; v=1;
-        b=decyuH5377L+XgTq2W7bVYVHRXS3tyy4bXT6AUEtPDpNnpuiewWx7i0qXp2ApH2W
-         UFDjNL8r4k6uRQd3cF7LipS2zB8hXWetoT698hk0N0/gYILIdxSK/hT0FVw2UuwC
-         0wD5z01A53cATD+/SepIgvVlKAr2gUgIcc1FHdn2m7QaONyX0qfass5nTYk5x+Md
-         W5jsw1/2X5c4I+UHbvozJlJ6/Aa+m5QJfqHKMI1bxR5bp40oDVjAkKlaJn7dC7/n
-         F9K7tWzKqCZMgXWKpJf0HvBvPO9k9kFfFThCJB1kzCMahUhLNA9JFwBLbzVWWvbb
-         y2feYn2JrW0Kn6oa6uBSDg==
-Message-ID: <f151e8fc-ffe6-4d36-8d30-16f8c9e2ef14@rsg.ci.i.u-tokyo.ac.jp>
-Date: Fri, 1 Jan 2027 23:05:17 +0900
+	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=BPMapkL1
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
+	s=mimecast20190719; t=1798873578;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=fokGZhdx8odfw8VVe21KXWT9Y5fYFBtWJaDXXMuYMdY=;
+	b=BPMapkL1uwG2WNxYvsrRCOX9FEJ35cv+lLi0NTLGETFKQnHyM9CZJiyAZIbgEjBLz3zspT
+	3L9MOg2fivhEUT15jSgrBrfApM3hhIV+2v1uIkESo9cEYZ6RXI7AZEhiubnZm2kSqyF5n2
+	zRbnuQ9GCUVgHvheNufO0skAHeD3cZo=
+Received: from mx-prod-mc-06.mail-002.prod.us-west-2.aws.redhat.com
+ (ec2-35-165-154-97.us-west-2.compute.amazonaws.com [35.165.154.97]) by
+ relay.mimecast.com with ESMTP with STARTTLS (version=TLSv1.3,
+ cipher=TLS_AES_256_GCM_SHA384) id us-mta-77-txCM4mN3ORSaOv3SVYM4hQ-1; Sat,
+ 2 Jan 2027 07:06:16 +0000
+X-MC-Unique: txCM4mN3ORSaOv3SVYM4hQ-1
+X-Mimecast-MFC-AGG-ID: txCM4mN3ORSaOv3SVYM4hQ_1798873574
+Received: from mx-prod-int-01.mail-002.prod.us-west-2.aws.redhat.com (mx-prod-int-01.mail-002.prod.us-west-2.aws.redhat.com [10.30.177.4])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
+	(No client certificate requested)
+	by mx-prod-mc-06.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTPS id A8ADD180047B;
+	Sat,  2 Jan 2027 07:06:14 +0000 (UTC)
+Received: from localhost (headnet03.pony-001.prod.rdu2.dc.redhat.com [10.4.224.30])
+	by mx-prod-int-01.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTP id 3FFEC3001D9C;
+	Sat,  2 Jan 2027 07:06:12 +0000 (UTC)
+From: =?utf-8?q?Marc-Andr=C3=A9_Lureau?= <marcandre.lureau@redhat.com>
+Date: Sat, 02 Jan 2027 11:05:29 +0400
+Subject: [PATCH v10 11/26] docs/interop/vhost-user-gpu: fix DMABUF scanout
+ description
 X-Mailing-List: vhost-user@lists.linux.dev
 List-Id: <vhost-user.lists.linux.dev>
 List-Post: <mailto:vhost-user@lists.linux.dev>
@@ -59,73 +75,71 @@ List-Unsubscribe: <mailto:vhost-user+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:vhost-user+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v9 13/25] docs/interop/vhost-user-gpu: document replies
-To: =?UTF-8?Q?Marc-Andr=C3=A9_Lureau?= <marcandre.lureau@redhat.com>,
-        qemu-devel@nongnu.org
-Cc: Dmitry R <rdmitry@taktcycles.com>, "Michael S. Tsirkin" <mst@redhat.com>,
-        Stefano Garzarella <sgarzare@redhat.com>,
-        Pierrick Bouvier <pierrick.bouvier@oss.qualcomm.com>,
-        vhost-user@lists.linux.dev
-References: <20261230-issue-4848-v9-0-9f9056a52521@redhat.com>
- <20261230-issue-4848-v9-13-9f9056a52521@redhat.com>
-Content-Language: en-US
-From: Akihiko Odaki <odaki@rsg.ci.i.u-tokyo.ac.jp>
-In-Reply-To: <20261230-issue-4848-v9-13-9f9056a52521@redhat.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
+Message-Id: <20270102-issue-4848-v10-11-17d52b982b55@redhat.com>
+References: <20270102-issue-4848-v10-0-17d52b982b55@redhat.com>
+In-Reply-To: <20270102-issue-4848-v10-0-17d52b982b55@redhat.com>
+To: qemu-devel@nongnu.org
+Cc: Akihiko Odaki <odaki@rsg.ci.i.u-tokyo.ac.jp>, 
+ Dmitry R <rdmitry@taktcycles.com>, 
+ =?utf-8?q?Marc-Andr=C3=A9_Lureau?= <marcandre.lureau@redhat.com>, 
+ "Michael S. Tsirkin" <mst@redhat.com>, 
+ Stefano Garzarella <sgarzare@redhat.com>, 
+ Pierrick Bouvier <pierrick.bouvier@oss.qualcomm.com>, 
+ vhost-user@lists.linux.dev
+X-Developer-Signature: v=1; a=openpgp-sha256; l=1416;
+ i=marcandre.lureau@redhat.com; h=from:subject:message-id;
+ bh=h3CEs8pN/FPWW/AxYHyRzaxvU5gfUAxl1YscrEz6cwU=;
+ b=owEBbQKS/ZANAwAKAdro4Ql1lpzlAcsmYgBrOKG8v/gwMqmVm6eq24t0xOiXVGgocU+ppHIfH
+ q+pix8SFP6JAjMEAAEKAB0WIQSHqb2TP4fGBtJ29i3a6OEJdZac5QUCazihvAAKCRDa6OEJdZac
+ 5dmRD/0To44sJdkfYm5pC8aRecq8te0XZSY60fJw+afnQCbbQRneuNkYf3USwF5DmFVJtZ5kMNR
+ 11JzG1NEKTtz1VIaERrZdUxnwnANWotEyd/GzabHjbsTjXF7p12Oyy1ju/wUjF1wDYaiEEe0HAp
+ yWBhuUv8HvI+tEJg118i/yQPQKnhV2Ty2HhaHD+1IfODzIL2exZbeZR14G9MdQ8s+f/PoRb8+CT
+ pGaDiqDQCzwv+Im17/tQVu1t698R5ryyTDmZOhjyoBhrdB2SGQP9mEtM97iIqf/lTXsGUBRiN15
+ 7EeQdXYAM/gysa9mM2FaRSFvyjpC5k7lDfBGgiqzMlvFpDbMbJ4+RdLOs4WfR+0LQ5ng0xEEi9e
+ H/NI3O/qO1REW1gXwpPqsDGrYrO6Ze+mrlMnbs4wzy3LgnPCW86P20aFhU927cXQhO94T2tc97L
+ vYs6ySL2mIZDgZFdv9pwu+PwHI6XhoD2T5qjdZLO1Y5VzzzbWjVmj8j63Gcr7NmXUDG16hIMGX2
+ gDpiBM+msEgmZspzUZIrn72Oi0o5DDhoSJ7dmhBgwA/cocQkRWACLFkC6XsTyi8KOJ+blLLHmE6
+ cKDu5AG28hJFKmbZXHaHRNYm+IyH4ngnFfZPE4KdvHtuyeLfsWmkDvCILEVoWH40dsTYSJ4sTMh
+ KLU2tQ5pwaXkmaw==
+X-Developer-Key: i=marcandre.lureau@redhat.com; a=openpgp;
+ fpr=87A9BD933F87C606D276F62DDAE8E10975969CE5
+X-Scanned-By: MIMEDefang 3.4.1 on 10.30.177.4
+X-Mimecast-MFC-PROC-ID: SCGm-lQIH7uedpd66nV4FRrEVcxOWVcTAL4APwQNV-w_1798873574
+X-Mimecast-Originator: redhat.com
+Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
 
-On 2026/12/30 19:08, Marc-André Lureau wrote:
-> The protocol does not say that a request with a reply payload must
-> always get a reply. QEMU did not reply to GET_EDID with an invalid
-> scanout id, and the back-end, waiting for it, stalled its control
-> queue.
-> 
-> Require a reply to every such request, in request order, and report
-> errors in the reply payload, using the virtio-gpu response header type
-> where there is one.
-> 
-> Reviewed-by: Akihiko Odaki <odaki@rsg.ci.i.u-tokyo.ac.jp>
-> Signed-off-by: Marc-André Lureau <marcandre.lureau@redhat.com>
-> ---
->   docs/interop/vhost-user-gpu.rst | 13 +++++++++++++
->   1 file changed, 13 insertions(+)
-> 
-> diff --git a/docs/interop/vhost-user-gpu.rst b/docs/interop/vhost-user-gpu.rst
-> index 19836499044a..db9d75149b7d 100644
-> --- a/docs/interop/vhost-user-gpu.rst
-> +++ b/docs/interop/vhost-user-gpu.rst
-> @@ -204,6 +204,19 @@ requests sent before the stop may still arrive after it. The back-end
->   must consume and discard them, so they are not taken for the replies to
->   later requests.
->   
-> +Replies
-> +-------
-> +
-> +The front-end must reply to every request that has a reply payload,
-> +even when the request is invalid, since the back-end may wait for it.
-> +The reply has the same request type, the reply flag set, and the reply
-> +payload documented for the request. Replies are sent in the order of
-> +the requests.
-> +
-> +Errors are reported in the reply payload when it allows it. For a
-> +virtio-gpu response structure, the ``type`` field of its header is set
-> +to one of the ``VIRTIO_GPU_RESP_ERR_*`` values.
-> +
+Fix the fdh field name in the VhostUserGpuDMABUFScanout table. Add the
+dmabuf_scanout2 member that was missing from the VhostUserGpuMsg
+structure.
 
-This new reply contract exposes an existing frontend limitation. 
-vhost_user_gpu_send_msg() ignores the result of a nonblocking write. 
-Under backpressure, a pipelining peer can receive a truncated reply or 
-no reply, even for a valid request. This also gives patch 4 a concrete 
-case where the tail never arrives.
+Signed-off-by: Marc-André Lureau <marcandre.lureau@redhat.com>
+---
+ docs/interop/vhost-user-gpu.rst | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
 
-That is a front-end implementation bug, not a flaw in the specification.
+diff --git a/docs/interop/vhost-user-gpu.rst b/docs/interop/vhost-user-gpu.rst
+index 3035822d05c5..6e65a1b78741 100644
+--- a/docs/interop/vhost-user-gpu.rst
++++ b/docs/interop/vhost-user-gpu.rst
+@@ -110,7 +110,7 @@ VhostUserGpuDMABUFScanout
+ ^^^^^^^^^^^^^^^^^^^^^^^^^
+ 
+ +------------+---+---+---+---+-----+-----+--------+-------+--------+
+-| scanout-id | x | y | w | h | fdw | fwh | stride | flags | fourcc |
++| scanout-id | x | y | w | h | fdw | fdh | stride | flags | fourcc |
+ +------------+---+---+---+---+-----+-----+--------+-------+--------+
+ 
+ :scanout-id: ``u32``, the scanout configuration to set
+@@ -164,6 +164,7 @@ In QEMU the vhost-user-gpu message is implemented with the following struct:
+           VhostUserGpuScanout scanout;
+           VhostUserGpuUpdate update;
+           VhostUserGpuDMABUFScanout dmabuf_scanout;
++          VhostUserGpuDMABUFScanout2 dmabuf_scanout2;
+           VhostUserGpuEdidRequest edid_req;
+           struct virtio_gpu_resp_edid resp_edid;
+           struct virtio_gpu_resp_display_info display_info;
 
-Regards,
-Akihiko Odaki
-
->   Message types
->   -------------
->   
-> 
+-- 
+2.56.1.663.g77904e546de3
 
